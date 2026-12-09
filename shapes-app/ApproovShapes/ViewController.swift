@@ -25,7 +25,7 @@ class ViewController: UIViewController {
     @IBOutlet weak var statusTextView: UILabel!
 
     var session: Session?
-    let urlHello = "https://shapes.approov.io/v1/hello"
+    let urlHello = "https://shapes.approov.io/hello"
 
     // *** COMMENT OUT IF USING APPROOV API PROTECTION
     static let currentShapesEndpoint = "v1"
@@ -43,6 +43,10 @@ class ViewController: UIViewController {
 
     // *** UNCOMMENT IF USING APPROOV SECRETS PROTECTION
     //let apiSecretKey = "shapes_api_key_placeholder"
+
+    // Sent on every request so the Shapes API can count each quickstart
+    let quickstartHeader = "X-Approov-Quickstart"
+    let quickstartID = "quickstart-ios-swift-alamofire"
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -73,7 +77,10 @@ class ViewController: UIViewController {
             self.statusImageView.image = UIImage(named: "approov")
             self.statusTextView.text = "Checking connectivity..."
         }
-        let task = session!.request(urlHello).responseData{ response in
+        var request = URLRequest(url: URL(string: urlHello)!)
+        request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
+        request.setValue(quickstartID, forHTTPHeaderField: quickstartHeader)
+        let task = session!.request(request).responseData{ response in
             var message = "unknown networking error"
             var image = UIImage(named: "confused")
             if response.error != nil {
@@ -106,6 +113,7 @@ class ViewController: UIViewController {
         }
         var request = URLRequest(url: URL(string: urlShapes)!)
         request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
+        request.setValue(quickstartID, forHTTPHeaderField: quickstartHeader)
         let task = session!.request(request).responseData { response in
             var message = "unknown networking error"
             var image = UIImage(named: "confused")
