@@ -44,9 +44,16 @@ class ViewController: UIViewController {
     // *** UNCOMMENT IF USING APPROOV SECRETS PROTECTION
     //let apiSecretKey = "shapes_api_key_placeholder"
 
-    // Sent on every request so the Shapes API can count each quickstart
-    let quickstartHeader = "X-Approov-Quickstart"
+    // Sent on every request in the X-Approov-Quickstart header
     let quickstartID = "quickstart-ios-swift-alamofire"
+
+    // Makes the requests and reads the results (see ShapesClient.swift). It is created on first use, after
+    // viewDidLoad has set up the session.
+    lazy var shapesClient = ShapesClient(
+        session: session!,
+        shapesURL: URL(string: urlShapes)!,
+        apiKey: apiSecretKey,
+        quickstartID: quickstartID)
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -67,93 +74,38 @@ class ViewController: UIViewController {
         //        ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory()))
     }
 
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-    }
-
-    // check unprotected hello endpoint
+    // Check hello endpoint
     @IBAction func checkHello() {
-        DispatchQueue.main.async {
-            self.statusImageView.image = UIImage(named: "approov")
-            self.statusTextView.text = "Checking connectivity..."
+        let started = shapesClient.sayHello { result in
+            self.show(result)
         }
-        var request = URLRequest(url: URL(string: urlHello)!)
-        request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
-        request.setValue(quickstartID, forHTTPHeaderField: quickstartHeader)
-        let task = session!.request(request).responseData{ response in
-            var message = "unknown networking error"
-            var image = UIImage(named: "confused")
-            if response.error != nil {
-                message = "response: \(response.error!.localizedDescription)"
-            } else {
-                if let httpResponse = response.response {
-                    let code = httpResponse.statusCode
-                    let reason = HTTPURLResponse.localizedString(forStatusCode: code)
-                    message = "\(code): \(reason)"
-                    if code == 200 {
-                        message = "\(code): OK"
-                        image = UIImage(named: "hello")
-                    }
-                }
-            }
-            NSLog("\(self.urlHello): \(message)")
-            DispatchQueue.main.async {
-                self.statusImageView.image = image
-                self.statusTextView.text = message
-            }
+        if started {
+            statusImageView.image = UIImage(named: "approov")
+            statusTextView.text = "Checking connectivity..."
         }
-        task.resume()
     }
 
-    // check shapes endpoint
+    // Check shapes endpoint
     @IBAction func checkShape() {
-        DispatchQueue.main.async {
-            self.statusImageView.image = UIImage(named: "approov")
-            self.statusTextView.text = "Checking app authenticity..."
+        let started = shapesClient.getShape { result in
+            self.show(result)
         }
-        var request = URLRequest(url: URL(string: urlShapes)!)
-        request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
-        request.setValue(quickstartID, forHTTPHeaderField: quickstartHeader)
-        let task = session!.request(request).responseData { response in
-            var message = "unknown networking error"
-            var image = UIImage(named: "confused")
-            if response.error != nil {
-                message = "response: \(response.error!.localizedDescription)"
-            } else {
-                if let httpResponse = response.response {
-                    let code = httpResponse.statusCode
-                    let reason = HTTPURLResponse.localizedString(forStatusCode: code)
-                    message = "\(code): \(reason)"
-                    if code == 200 {
-                        do {
-                            let jsonObject = try JSONSerialization.jsonObject(with: response.data!, options: [])
-                            let jsonDict = jsonObject as? [String: Any]
-                            message = (jsonDict!["status"] as? String)!
-                            let shape = (jsonDict!["shape"] as? String)!.lowercased()
-                            switch shape {
-                                case "circle":
-                                    image = UIImage(named: "circle")
-                                case "rectangle":
-                                    image = UIImage(named: "rectangle")
-                                case "square":
-                                    image = UIImage(named: "square")
-                                case "triangle":
-                                    image = UIImage(named: "triangle")
-                                default:
-                                    message = "\(code): unknown shape '\(shape)'"
-                            }
-                        } catch {
-                            message = "Invalid JSON from Shapes response"
-                        }
-                    }
-                }
-            }
-            NSLog("\(self.urlShapes): \(message)")
-            DispatchQueue.main.async {
-                self.statusImageView.image = image
-                self.statusTextView.text = message
-            }
+        if started {
+            statusImageView.image = UIImage(named: "approov")
+            statusTextView.text = "Checking app authenticity..."
         }
-        task.resume()
+    }
+
+    // Show the result of a request
+    func show(_ result: ShapesResult) {
+        switch result.stage {
+        case .hello:
+            statusImageView.image = UIImage(named: "hello")
+        case .shape(let kind):
+            statusImageView.image = UIImage(named: kind.rawValue)
+        default:
+            statusImageView.image = UIImage(named: "confused")
+        }
+        statusTextView.text = "\(result.pill): \(result.title)"
     }
 }
