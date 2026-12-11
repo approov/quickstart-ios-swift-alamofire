@@ -21,11 +21,8 @@ import Alamofire
 //import ApproovAFSession
 
 class ViewController: UIViewController {
-    @IBOutlet weak var statusImageView: UIImageView!
-    @IBOutlet weak var statusTextView: UILabel!
-
     var session: Session?
-    let urlHello = "https://shapes.approov.io/v1/hello"
+    let urlHello = "https://shapes.approov.io/hello"
 
     // *** COMMENT OUT IF USING APPROOV API PROTECTION
     static let currentShapesEndpoint = "v1"
@@ -44,6 +41,17 @@ class ViewController: UIViewController {
     // *** UNCOMMENT IF USING APPROOV SECRETS PROTECTION
     //let apiSecretKey = "shapes_api_key_placeholder"
 
+    // Sent on every request in the X-Approov-Quickstart header
+    let quickstartID = "quickstart-ios-swift-alamofire"
+
+    // Makes the requests and reads the results (see ShapesClient.swift). It is created on first use, after
+    // viewDidLoad has set up the session.
+    lazy var shapesClient = ShapesClient(
+        session: session!,
+        shapesURL: URL(string: urlShapes)!,
+        apiKey: apiSecretKey,
+        quickstartID: quickstartID)
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -61,91 +69,33 @@ class ViewController: UIViewController {
         //ApproovService.setServiceMutator(
         //    ApproovDefaultMessageSigning().setDefaultFactory(
         //        ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory()))
+
+        // Set up the screen
+        shapesView.configure(subtitle: "Swift · Alamofire", shapesPath: shapesClient.shapesURL.path)
+        shapesView.helloButton.addTarget(self, action: #selector(checkHello), for: .touchUpInside)
+        shapesView.shapeButton.addTarget(self, action: #selector(checkShape), for: .touchUpInside)
     }
 
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
+    // The screen, from Main.storyboard (see ShapesView.swift)
+    var shapesView: ShapesView { return view as! ShapesView }
+
+    // Check hello endpoint
+    @objc func checkHello() {
+        let started = shapesClient.sayHello { result in
+            self.shapesView.show(result)
+        }
+        if started {
+            shapesView.showLoading(path: ShapesClient.helloURL.path, from: shapesView.helloButton)
+        }
     }
 
-    // check unprotected hello endpoint
-    @IBAction func checkHello() {
-        DispatchQueue.main.async {
-            self.statusImageView.image = UIImage(named: "approov")
-            self.statusTextView.text = "Checking connectivity..."
+    // Check shapes endpoint
+    @objc func checkShape() {
+        let started = shapesClient.getShape { result in
+            self.shapesView.show(result)
         }
-        let task = session!.request(urlHello).responseData{ response in
-            var message = "unknown networking error"
-            var image = UIImage(named: "confused")
-            if response.error != nil {
-                message = "response: \(response.error!.localizedDescription)"
-            } else {
-                if let httpResponse = response.response {
-                    let code = httpResponse.statusCode
-                    let reason = HTTPURLResponse.localizedString(forStatusCode: code)
-                    message = "\(code): \(reason)"
-                    if code == 200 {
-                        message = "\(code): OK"
-                        image = UIImage(named: "hello")
-                    }
-                }
-            }
-            NSLog("\(self.urlHello): \(message)")
-            DispatchQueue.main.async {
-                self.statusImageView.image = image
-                self.statusTextView.text = message
-            }
+        if started {
+            shapesView.showLoading(path: shapesClient.shapesURL.path, from: shapesView.shapeButton)
         }
-        task.resume()
-    }
-
-    // check shapes endpoint
-    @IBAction func checkShape() {
-        DispatchQueue.main.async {
-            self.statusImageView.image = UIImage(named: "approov")
-            self.statusTextView.text = "Checking app authenticity..."
-        }
-        var request = URLRequest(url: URL(string: urlShapes)!)
-        request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
-        let task = session!.request(request).responseData { response in
-            var message = "unknown networking error"
-            var image = UIImage(named: "confused")
-            if response.error != nil {
-                message = "response: \(response.error!.localizedDescription)"
-            } else {
-                if let httpResponse = response.response {
-                    let code = httpResponse.statusCode
-                    let reason = HTTPURLResponse.localizedString(forStatusCode: code)
-                    message = "\(code): \(reason)"
-                    if code == 200 {
-                        do {
-                            let jsonObject = try JSONSerialization.jsonObject(with: response.data!, options: [])
-                            let jsonDict = jsonObject as? [String: Any]
-                            message = (jsonDict!["status"] as? String)!
-                            let shape = (jsonDict!["shape"] as? String)!.lowercased()
-                            switch shape {
-                                case "circle":
-                                    image = UIImage(named: "circle")
-                                case "rectangle":
-                                    image = UIImage(named: "rectangle")
-                                case "square":
-                                    image = UIImage(named: "square")
-                                case "triangle":
-                                    image = UIImage(named: "triangle")
-                                default:
-                                    message = "\(code): unknown shape '\(shape)'"
-                            }
-                        } catch {
-                            message = "Invalid JSON from Shapes response"
-                        }
-                    }
-                }
-            }
-            NSLog("\(self.urlShapes): \(message)")
-            DispatchQueue.main.async {
-                self.statusImageView.image = image
-                self.statusTextView.text = message
-            }
-        }
-        task.resume()
     }
 }

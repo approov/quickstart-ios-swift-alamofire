@@ -15,7 +15,7 @@ The Approov integration is available via the [`Swift Package Manager`](https://d
 
 ![Add Package Dependency](readme-images/add-package-repository.png)
 
-Enter the repository `https://github.com/approov/approov-service-alamofire.git` into the search box. You will then have to select the relevant version you wish to use. To do so, select the `Exact Version` option and enter a specific version you require or use the latest one, which should automatically be selected for you.
+Enter the repository `https://github.com/approov/approov-service-alamofire.git` into the search box. You will then have to select the relevant version you wish to use. To do so, select the `Exact Version` option and enter a specific version you require or use the latest one, which should automatically be selected for you. This guide was tested with version `3.7.0`, which uses Approov SDK `3.7.0`.
 
 Once you click `Add Package` the last screen will confirm the package product and target selection. The `approov-service-alamofire` and Approov SDK are now included as a dependency in your project. The `approov-service-alamofire` is actually an open source wrapper layer that allows you to easily use the Approov SDK itself with Alamofire.  This has a further dependency to the closed source [Approov SDK](https://github.com/approov/approov-ios-sdk).
 
@@ -25,7 +25,7 @@ The `ApproovSession` class extends the [Session](https://alamofire.github.io/Ala
 ```swift
 import ApproovAFSession
 
-try! ApproovService.initialize("<enter-your-config-string-here>")
+try! ApproovService.initialize(config: "<enter-your-config-string-here>")
 let session = ApproovSession()
 ```
 
@@ -39,9 +39,9 @@ The `ApproovService` functions may throw specific errors to provide additional i
 * `permanentError` might be due to a feature not enabled using the command line
 * `rejectionError` an attestation has been rejected, the `ARC` and `rejectionReasons` may contain specific device information that would help troubleshooting
 * `networkingError` can generally be retried since it can be temporary network issue
-* `pinningError` is a certificate error
+* `pinningError` is a certificate error. From version 3.7.0, a connection that Approov pinning refuses fails with `AFError.serverTrustEvaluationFailed` holding a `URLError` (`.serverCertificateUntrusted`) instead
 * `configurationError` a configuration feature is disabled or wrongly configured (i.e. attempting to initialize with different config from a previous instantiation)
-* `initializationFailure` the ApproovService failed to be initialized (subsequent network requests will not be performed)
+* `initializationError` the ApproovService failed to be initialized (subsequent network requests will not be performed)
 
 ## CHECKING IT WORKS
 Initially you won't have set which API domains to protect, so the interceptor will not add anything. It will have called Approov though and made contact with the Approov cloud service. You will see logging from Approov saying `unknown URL`.
@@ -60,4 +60,4 @@ Note that it is possible to use both approaches side-by-side in the same app.
 See [REFERENCE](https://github.com/approov/approov-service-alamofire/blob/master/REFERENCE.md) for a complete list of all of the `ApproovService` methods.
 
 ## ALAMOFIRE FEATURES
-Additional optional features regarding `Alamofire` are described [here](https://github.com/approov/approov-service-alamofire/blob/main/ALAMOFIRE-OPTIONS.md)
+Additional optional features regarding `Alamofire` are described [here](https://github.com/approov/approov-service-alamofire/blob/main/ADVANCED.md)

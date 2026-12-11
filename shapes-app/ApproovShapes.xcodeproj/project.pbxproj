@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A85F5FF1D93F22C9C3F9AF27 /* ShapesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E82C2795B8635DEC7F30C6 /* ShapesView.swift */; };
+		78CBB7483ADD964888696139 /* ResultCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69476D480A3BA4E851E74AB1 /* ResultCardView.swift */; };
+		ADB308D6EBD2D6D320A79DF3 /* ProtectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E96C58A28AE457719F830E /* ProtectionView.swift */; };
+		91CA038F0F50936FB67FB8C4 /* ShapeStageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464918C5E3B844E67BA53008 /* ShapeStageView.swift */; };
+		AC21FB5FA9CAC6F03D0B5DF0 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19880903CEC7A684B36E5556 /* Theme.swift */; };
+		8B4F53DCEC78AF9BD6FBE148 /* ShapesClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C93B2C9308E5A4517D5A1061 /* ShapesClient.swift */; };
 		617FCFE05DA5BE9909DC4C01 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A773E63CD4BFAB804764554 /* SceneDelegate.swift */; };
 		170C9B592653D55900A162CC /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 170C9B582653D55900A162CC /* Alamofire */; };
 		846743E721EFD27A00EEE48A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 846743E621EFD27A00EEE48A /* Assets.xcassets */; };
@@ -30,6 +36,12 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		08E82C2795B8635DEC7F30C6 /* ShapesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShapesView.swift; sourceTree = "<group>"; };
+		69476D480A3BA4E851E74AB1 /* ResultCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultCardView.swift; sourceTree = "<group>"; };
+		F1E96C58A28AE457719F830E /* ProtectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtectionView.swift; sourceTree = "<group>"; };
+		464918C5E3B844E67BA53008 /* ShapeStageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShapeStageView.swift; sourceTree = "<group>"; };
+		19880903CEC7A684B36E5556 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		C93B2C9308E5A4517D5A1061 /* ShapesClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShapesClient.swift; sourceTree = "<group>"; };
 		4A773E63CD4BFAB804764554 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		846743E621EFD27A00EEE48A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8475651421EFCC4A0094ED94 /* ApproovShapes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ApproovShapes.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -71,6 +83,12 @@
 		8475651621EFCC4A0094ED94 /* ApproovShapes */ = {
 			isa = PBXGroup;
 			children = (
+				08E82C2795B8635DEC7F30C6 /* ShapesView.swift */,
+				69476D480A3BA4E851E74AB1 /* ResultCardView.swift */,
+				F1E96C58A28AE457719F830E /* ProtectionView.swift */,
+				464918C5E3B844E67BA53008 /* ShapeStageView.swift */,
+				19880903CEC7A684B36E5556 /* Theme.swift */,
+				C93B2C9308E5A4517D5A1061 /* ShapesClient.swift */,
 				8475651721EFCC4A0094ED94 /* AppDelegate.swift */,
 				4A773E63CD4BFAB804764554 /* SceneDelegate.swift */,
 				846743E621EFD27A00EEE48A /* Assets.xcassets */,
@@ -161,6 +179,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A85F5FF1D93F22C9C3F9AF27 /* ShapesView.swift in Sources */,
+				78CBB7483ADD964888696139 /* ResultCardView.swift in Sources */,
+				ADB308D6EBD2D6D320A79DF3 /* ProtectionView.swift in Sources */,
+				91CA038F0F50936FB67FB8C4 /* ShapeStageView.swift in Sources */,
+				AC21FB5FA9CAC6F03D0B5DF0 /* Theme.swift in Sources */,
+				8B4F53DCEC78AF9BD6FBE148 /* ShapesClient.swift in Sources */,
 				8475651A21EFCC4A0094ED94 /* ViewController.swift in Sources */,
 				8475651821EFCC4A0094ED94 /* AppDelegate.swift in Sources */,
 				617FCFE05DA5BE9909DC4C01 /* SceneDelegate.swift in Sources */,
