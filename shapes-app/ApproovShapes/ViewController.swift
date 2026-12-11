@@ -17,29 +17,20 @@
 import UIKit
 import Alamofire
 
-// *** UNCOMMENT IF USING APPROOV
+// *** STEP 4: UNCOMMENT THE LINE BELOW TO ADD APPROOV ***
 //import ApproovAFSession
 
 class ViewController: UIViewController {
     var session: Session?
     let urlHello = "https://shapes.approov.io/hello"
 
-    // *** COMMENT OUT IF USING APPROOV API PROTECTION
+    // STEP 7: change v1 to v3. STEP 8: change v3 to v5. STEP 9: change back to v1.
     static let currentShapesEndpoint = "v1"
-
-    // *** UNCOMMENT IF USING APPROOV API PROTECTION
-    //static let currentShapesEndpoint = "v3"
-
-    // *** UNCOMMENT THE LINE BELOW FOR APPROOV USING INSTALLATION MESSAGE SIGNING
-    //static let currentShapesEndpoint = "v5"
 
     let urlShapes = "https://shapes.approov.io/" + currentShapesEndpoint + "/shapes"
 
-    // *** COMMENT IF USING APPROOV SECRETS PROTECTION
+    // STEP 9: replace the API key with shapes_api_key_placeholder
     let apiSecretKey = "yXClypapWNHIifHUWmBIyPFAm"
-
-    // *** UNCOMMENT IF USING APPROOV SECRETS PROTECTION
-    //let apiSecretKey = "shapes_api_key_placeholder"
 
     // Sent on every request in the X-Approov-Quickstart header
     let quickstartID = "quickstart-ios-swift-alamofire"
@@ -55,20 +46,27 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // *** COMMENT OUT IF USING APPROOV
+        // *** STEP 4: UNCOMMENT THE LINE BELOW AND ADD YOUR CONFIG STRING ***
+        //try! ApproovService.initialize(config: "<enter-your-config-string-here>")
+
+        // *** STEP 5: UNCOMMENT THE LINE BELOW AND ADD YOUR DEV KEY ***
+        #if DEBUG
+        //ApproovService.setDevKey(devKey: "<enter-your-dev-key-here>")
+        #endif
+
+        // *** STEP 6: COMMENT OUT THE LINE BELOW ***
         session = Session()
 
-        // *** UNCOMMENT TO USE APPROOV
+        // *** STEP 6: UNCOMMENT THE LINE BELOW TO SEND REQUESTS THROUGH APPROOV ***
         //session = ApproovSession()
-        //try! ApproovService.initialize(config: "<enter-you-config-string-here>")
 
-        // *** UNCOMMENT IF USING APPROOV SECRETS PROTECTION
-        //ApproovService.addSubstitutionHeader(header: "Api-Key", prefix: nil)
-
-        //*** UNCOMMENT THE LINES BELOW FOR APPROOV USING INSTALLATION MESSAGE SIGNING
+        // *** STEP 8: UNCOMMENT THE LINES BELOW TO SIGN EACH REQUEST ***
         //ApproovService.setServiceMutator(
         //    ApproovDefaultMessageSigning().setDefaultFactory(
         //        ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory()))
+
+        // *** STEP 9: UNCOMMENT THE LINE BELOW TO PROTECT THE API KEY ***
+        //ApproovService.addSubstitutionHeader(header: "Api-Key", prefix: nil)
 
         // Set up the screen
         shapesView.configure(subtitle: "Swift · Alamofire", shapesPath: shapesClient.shapesURL.path)
